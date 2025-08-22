@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>logbook Andhika</title>
+    <link rel="stylesheet" href="css\style.css" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-gray-900 flex justify-center items-center min-h-screen">
+    <div class="bg-gray-800 rounded-lg shadow-lg px-10 max-w-2xl mx-auto">
+      <header>
+        <h1 class="text-3xl font-bold text-white text-center py-3">
+          Todo List
+        </h1>
+      </header>
+
+      <main>
+        <!-- KOLOM INPUT -->
+        <form class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Please fill the textbox"
+            class="border border-gray-600 bg-gray-700 text-white p-2 rounded mr-1"
+          />
+          <input
+            type="date"
+            id="due-date-input"
+            class="border border-gray-600 bg-gray-700 text-white p-2 rounded mr-1"
+          />
+          <button
+            type="button"
+            onclick="validateForm();"
+            class="bg-green-500 text-white py-[8px] px-[25px] rounded font-bold"
+          >
+            Add
+          </button>
+        </form>
+
+        <!-- KOLOM AKSI -->
+        <section
+          class="py-3 flex justify-between flex-col sm:flex-row gap-2 mb-4"
+        >
+          <button
+            type="button"
+            id="filterBtn"
+            onclick="filterForm(event);"
+            class="bg-blue-500 text-white py-[8px] px-[25px] rounded font-bold"
+          >
+            Filter
+          </button>
+
+          <!-- Dropdown menu (hidden awalnya) -->
+          <div
+            id="filterMenu"
+            class="hidden absolute mt-2 w-50 bg-gray-100 border rounded shadow-lg"
+          >
+            <button
+              class="filter-option block px-4 py-2 w-full text-left hover:bg-gray-300"
+              onclick="applyFilter('abjadA_Z');"
+            >
+              Abjad (A–Z)
+            </button>
+            <button
+              class="filter-option block px-4 py-2 w-full text-left hover:bg-gray-300"
+              onclick="applyFilter('abjadZ_A');"
+            >
+              Abjad (Z–A)
+            </button>
+            <button
+              class="filter-option block px-4 py-2 w-full text-left hover:bg-gray-300"
+              onclick="applyFilter('status');"
+            >
+              Status
+            </button>
+            <button
+              class="filter-option block px-4 py-2 w-full text-left hover:bg-gray-300"
+              onclick="applyFilter('oldest');"
+            >
+              Oldest date
+            </button>
+            <button
+              class="filter-option block px-4 py-2 w-full text-left hover:bg-gray-300"
+              onclick="applyFilter('newest');"
+            >
+              Newest date
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="deleteAll();"
+            class="bg-red-500 text-white p-[6px] rounded font-bold"
+          >
+            Delete All
+          </button>
+        </section>
+
+        <section class="overflow-x-auto">
+          <table
+            class="w-full text-center border-collapse bg-gray-900 text-sm sm:text-base"
+          >
+            <thead>
+              <tr class="bg-gray-700 text-white">
+                <th class="p-2">TASK</th>
+                <th class="p-2">DUE DATE</th>
+                <th class="p-2">STATUS</th>
+                <th class="p-2">ACTIONS</th>
+              </tr>
+            </thead>
+          </table>
+        </section>
+
+        <section class="max-h-60 overflow-y-auto">
+          <table
+            class="w-full text-center border-collapse text-sm sm:text-base bg-gray-900"
+          >
+            <tbody id="task-list">
+              <tr>
+                <td colspan="4" class="p-4 text-gray-400">No task found</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <footer class="text-[12px] py-4 text-center text-white">
+        <span>&copy; 2025 Andhika Pratama. All rights reversed.</span>
+      </footer>
+    </div>
+
+    <script src="js\script.js"></script>
+  </body>
+</html>
